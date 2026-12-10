@@ -2,96 +2,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alexei Golikov | Digital Business Card</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f2f5f9;
-      color: #18243a;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-    }
-    .card {
-      background: white;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 24px;
-      padding: 40px 28px;
-      text-align: center;
-      box-shadow: 0 12px 40px #18243a18;
-    }
-    .avatar {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: #e8eef7;
-      color: #254a86;
-      display: grid;
-      place-items: center;
-      font-size: 36px;
-      font-weight: bold;
-      margin: 0 auto 24px;
-    }
-    h1 { margin: 0 0 10px; font-size: 28px; }
-    .company {
-      color: #2457a6;
-      font-weight: bold;
-      font-size: 20px;
-    }
-    .subtitle {
-      color: #667085;
-      margin: 16px 0 30px;
-      line-height: 1.6;
-    }
-    .button {
-      display: block;
-      background: #2457a6;
-      color: white;
-      text-decoration: none;
-      padding: 17px;
-      margin: 12px 0;
-      border-radius: 12px;
-      font-weight: bold;
-    }
-    .secondary {
-      background: #edf2fa;
-      color: #2457a6;
-    }
-    footer {
-      margin-top: 30px;
-      color: #98a2b3;
-      font-size: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexei Golikov | LeverX</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:25px 15px;display:flex;justify-content:center;align-items:center;background:#edf1f5;font-family:Arial,Helvetica,sans-serif;color:#203047}
+.card{width:100%;max-width:470px;background:white;border-radius:22px;overflow:hidden;box-shadow:0 12px 45px #16283b22;text-align:center}
+.header{height:120px;background:linear-gradient(125deg,#102b48,#32749d)}
+.photo{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:center top;border:6px solid white;background:#dfe7ee;margin:-75px auto 15px;display:block}
+main{padding:0 28px 32px}
+h1{font-size:29px;margin:10px 0;color:#172d45}
+.company{font-size:22px;font-weight:bold;color:#2373a4;margin:10px 0}
+.role{font-size:16px;line-height:1.5;color:#516174;margin:12px 0 24px}
+.button{display:block;padding:16px;margin:12px 0;border-radius:11px;background:#175c8d;color:white;text-decoration:none;font-weight:bold}
+.button.secondary{background:#eef4f8;color:#175c8d}
+.details{text-align:left;margin-top:25px;border-top:1px solid #e6ebf0;padding-top:16px;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.details a{color:#175c8d;text-decoration:none}
+.quote{font-style:italic;color:#6d7a89;font-size:13px;margin-top:24px}
+</style>
 </head>
 <body>
-  <main class="card">
-    <div class="avatar">AG</div>
-    <h1>Alexei Golikov</h1>
-    <div class="company">LeverX</div>
-    <p class="subtitle">
-      Digital Business Card<br>
-      Let's connect!
-    </p>
-
-    <a class="button" href="AlexeiGolikov_corrected.vcf" download>
-      Save Contact
-    </a>
-
-    <a class="button secondary"
-       href="https://www.linkedin.com/"
-       target="_blank" rel="noopener noreferrer">
-      LinkedIn
-    </a>
-
-    <footer>Alexei Golikov · LeverX</footer>
-  </main>
+<div class="card">
+<div class="header"></div>
+<img id="portrait" class="photo" alt="Alexei Golikov">
+<main>
+<h1>Alexei Golikov</h1>
+<div class="company">LeverX</div>
+<div class="role">Director, Business Development &amp; Strategic Partnerships</div>
+<a class="button" href="AlexeiGolikov_corrected.vcf" download>Save Contact</a>
+<a class="button secondary" href="mailto:alexei.golikov@leverx.com">Send Email</a>
+<div class="details">
+<div>📞 <a href="tel:+4915172495958">+49 151 72495958</a></div>
+<div>✉️ <a href="mailto:alexei.golikov@leverx.com">alexei.golikov@leverx.com</a></div>
+<div>🌐 <a href="https://www.leverx.com">www.leverx.com</a></div>
+<div>📍 LeverX GmbH, Bergheimer Straße 147, 69115 Heidelberg, Germany</div>
+</div>
+<p class="quote">Innovate today to lead tomorrow.</p>
+</main>
+</div>
+<script>
+fetch("AlexeiGolikov_corrected.vcf")
+.then(r=>r.text())
+.then(v=>{
+const unfolded=v.replace(/\r?\n[ \t]/g,"");
+const match=unfolded.match(/^PHOTO[^:\r\n]*:([^\r\n]+)/mi);
+if(match){
+let photo=match[1].trim();
+if(photo.startsWith("data:")){
+document.getElementById("portrait").src=photo;
+}else if(/^[A-Za-z0-9+/=]+$/.test(photo)){
+document.getElementById("portrait").src="data:image/jpeg;base64,"+photo;
+}
+}
+})
+.catch(()=>{});
+</script>
 </body>
 </html>
